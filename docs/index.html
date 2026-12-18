@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Like a Dev — type it messy, build it right</title>
+<meta name="description" content="Free prompt coach for beginner vibe coders and non-native English speakers. Turn messy requests into precise prompts your AI builder understands.">
+<style>
+  :root{--ink:#141310;--paper:#faf8f2;--muted:#6d6a61;--line:#e4dfd2;
+        --red:#e4572e;--blue:#2e5fe4;--green:#1f9d6c;--plum:#7b3fe4;--amber:#e4a02e}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--red)}
+  header a{color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--ink);border-radius:999px;padding:7px 14px}
+  .hero{text-align:center;padding:72px 0 44px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(38px,6.4vw,68px);line-height:1.08;letter-spacing:-.015em;margin:16px auto 18px;max-width:14ch}
+  h1 em{font-style:italic;color:var(--red)}
+  .sub{color:var(--muted);max-width:52ch;margin:0 auto 26px}
+  .cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:13px 26px;font-weight:600}
+  .cta2{display:inline-block;margin-left:10px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 22px;font-weight:600}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  section{padding:44px 0}
+  h2{font-family:Georgia,serif;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.01em;margin-bottom:8px}
+  .lead{color:var(--muted);max-width:60ch;margin-bottom:24px}
+  /* demo */
+  .demo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .modes button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px}
+  .modes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+  textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#fff}
+  textarea{min-height:64px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  .make{margin-top:18px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer}
+  .out{margin-top:18px;background:#171612;color:#f2efe4;border-radius:12px;padding:16px;white-space:pre-wrap;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;display:none}
+  .copy{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;display:none}
+  .words{margin-top:14px;font-size:14px;color:var(--muted);display:none}
+  .words b{color:var(--ink)}
+  /* before/after grid — flat colour tiles, no imagery */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .tile{border-radius:14px;padding:18px;min-height:210px;display:flex;flex-direction:column;gap:10px;color:#fff}
+  .tile .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .tile .before{font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.3}
+  .tile .after{font-size:13.5px;opacity:.95;margin-top:auto}
+  .t1{background:var(--red)}.t2{background:var(--blue)}.t3{background:var(--green)}.t4{background:var(--plum)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .step .n{font-family:Georgia,serif;font-size:30px;color:var(--amber)}
+  .step h3{margin:6px 0 6px;font-size:17px}
+  .step p{color:var(--muted);font-size:14.5px}
+  code{background:#efe9da;border-radius:6px;padding:2px 7px;font:13px ui-monospace,Menlo,Consolas,monospace}
+  .install{background:#171612;color:#f2efe4;border-radius:14px;padding:20px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+  .trust{display:flex;flex-wrap:wrap;gap:10px}
+  .trust span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Prompt Like a Dev<span>.</span></div>
+    <a href="https://github.com/ODEEZ-dev/prompt-like-a-dev">GitHub ↗</a>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Free · Open source · No account</div>
+    <h1>Type it messy.<br>Build it <em>right.</em></h1>
+    <p class="sub">You know what you want. Your AI builder doesn't — because "make it work pls"
+    is not a spec. Prompt Like a Dev turns rough, broken-English requests into precise
+    prompts, and teaches you the coding words as you go.</p>
+    <a class="cta" href="#demo">Try the live demo</a>
+    <a class="cta2" href="#install">Install free</a>
+    <p class="note">For Lovable, Bolt, v0, Replit, Base44, Cursor, Claude Code &amp; Codex.
+    Built by a non-native English speaker, for non-native English speakers.</p>
+  </div>
+
+  <section id="demo">
+    <h2>See it work, right here</h2>
+    <p class="lead">No AI inside this demo — just the coach's rules. Type it the way you'd
+    actually type it, answer in plain words, copy the result into your builder.</p>
+    <div class="demo">
+      <div class="modes" id="modes"></div>
+      <label for="rough">1 · Your rough idea (broken English is fine)</label>
+      <textarea id="rough"></textarea>
+      <div class="row">
+        <div><label for="a1" id="l1"></label><input id="a1"></div>
+        <div><label for="a2" id="l2"></label><input id="a2"></div>
+      </div>
+      <div class="row">
+        <div><label for="a3" id="l3"></label><input id="a3"></div>
+        <div><label for="a4" id="l4"></label><input id="a4"></div>
+      </div>
+      <button class="make" id="make">Make my prompt</button>
+      <div class="out" id="out"></div>
+      <button class="copy" id="copy">Copy prompt</button>
+      <p class="words" id="words"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before / after</h2>
+    <p class="lead">Same person. Same English. The difference is structure:
+    goal, context, leave-alone, done-when.</p>
+    <div class="grid">
+      <div class="tile t1"><div class="tag">Start</div>
+        <div class="before">"make app for my barber shop pls"</div>
+        <div class="after">→ Interview first. Spec. Smallest version 1. Payments &amp; chat out of scope.</div></div>
+      <div class="tile t2"><div class="tag">Feature</div>
+        <div class="before">"add heart dont break other thing"</div>
+        <div class="after">→ Goal + screen + leave-alone list + "still red after refresh, phone width too".</div></div>
+      <div class="tile t3"><div class="tag">Bug</div>
+        <div class="before">"save button no work fix pls"</div>
+        <div class="after">→ Steps, expected, actual, exact error. Fix only the cause.</div></div>
+      <div class="tile t4"><div class="tag">Stuck</div>
+        <div class="before">"fix one break another, 2 hours already"</div>
+        <div class="after">→ Stop. Last working version. One small change, checked.</div></div>
+    </div>
+    <p class="note" style="margin-top:14px">Full transformations:
+    <a href="https://github.com/ODEEZ-dev/prompt-like-a-dev/blob/main/EXAMPLES.md">EXAMPLES.md</a></p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">It lives inside the agent you already use. No new app, no tab-switching.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Paste once</h3>
+        <p>Drop the coach block into your project instructions, rules file, or agent skill.
+        Thirty seconds, one time.</p></div>
+      <div class="step"><div class="n">2</div><h3>Talk messy</h3>
+        <p>Type the way you think. The coach interviews you in plain words instead of
+        guessing — and explains every coding word it uses.</p></div>
+      <div class="step"><div class="n">3</div><h3>Build small, check</h3>
+        <p>One small step at a time, with a visible "done when" test. No more fix loops
+        eating your credits.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="lead">Agent with skills (Claude Code, Codex, Cursor):</p>
+    <div class="install">npx skills add ODEEZ-dev/prompt-like-a-dev --skill prompt-like-a-dev</div>
+    <p class="lead" style="margin-top:18px">Anything else (Lovable, Bolt, ChatGPT, Claude Projects):
+    copy the <a href="https://github.com/ODEEZ-dev/prompt-like-a-dev/blob/main/prompts/paste-once-coach.md">paste-once coach</a>
+    into your project instructions. That's it — then just talk messy.</p>
+    <div class="trust">
+      <span>MIT licensed</span><span>No account</span><span>No tracking</span>
+      <span>No API key</span><span>Works in your language</span><span>Free forever</span>
+    </div>
+  </section>
+
+  <footer>
+    <div>Prompt Like a Dev — made in the open.</div>
+    <div><a href="https://github.com/ODEEZ-dev/prompt-like-a-dev">Star on GitHub</a> ·
+    <a href="https://github.com/ODEEZ-dev/prompt-like-a-dev/blob/main/CODING-WORDS.md">Coding words</a> ·
+    <a href="https://github.com/ODEEZ-dev/prompt-like-a-dev/blob/main/CONTRIBUTING.md">Contribute an example</a></div>
+  </footer>
+</div>
+
+<script>
+const MODES = {
+  start:{label:"Start an app", rough:"make app for my barber shop, customer book haircut, nice design pls",
+    q:["Who uses it?","The one main thing they do?","What must stay saved?","NOT in version 1?"],
+    a:["customers of my barber shop","book a haircut: pick barber, date, time","bookings after refresh; no accounts yet","payments, chat, reviews"],
+    build:r=>`I want to build: ${r.rough}\nDo not write any code yet.\n\nFirst interview me, one question at a time, about:\n1. who uses it: ${r.a[0]},\n2. the one main thing they do: ${r.a[1]},\n3. what data it saves: ${r.a[2]},\n4. what is NOT in version 1: ${r.a[3]}.\n\nThen write a short spec: screens, saved data, smallest first version.\nWait for my OK before building. Use simple words and explain any\ncoding word in one short sentence.\n\nDone when: I approve the spec, then we build only the first screen\nwith placeholder data.`,
+    words:"<b>spec</b> — the plan, written down · <b>placeholder data</b> — fake examples to test the look · <b>out of scope</b> — not in this version, on purpose"},
+  feature:{label:"Add a feature", rough:"add heart button so user save favourite, dont break other thing",
+    q:["Which screen?","What happens when it works?","Leave alone (must not change)?","How will you check it?"],
+    a:["product list screen","tap heart, it turns red, item appears in Favourites","login, prices, current design","tap heart, refresh, still red; phone width too"],
+    build:r=>`Goal: On the ${r.a[0]}, ${r.a[1]}.\nContext: Existing app. My rough request was: "${r.rough}".\nLeave alone: ${r.a[2]}. Only change what this feature needs.\nDone when: ${r.a[3]}, with no errors.\nBefore coding, tell me your plan in 3 short bullet points and wait\nfor my OK. Explain any coding word in one short sentence.`,
+    words:"<b>state</b> — what the screen remembers (the red heart must survive a refresh) · <b>responsive</b> — works at phone width"},
+  bug:{label:"Fix a bug", rough:"save button no work, click already nothing happen, fix pls",
+    q:["What did you do, step by step?","What did you expect?","What happened instead?","Exact error message (or 'none')?"],
+    a:["clicked Save on the Settings screen","a 'Saved' message","nothing; my name went back to the old one","none shown"],
+    build:r=>`Bug report:\n1. What I did: ${r.a[0]}\n2. What I expected: ${r.a[1]}\n3. What happened instead: ${r.a[2]}\n4. Exact error message: ${r.a[3]}\n\nFind the cause first and explain it in simple words.\nFix only the cause. Do not rewrite other parts.\nLeave alone: everything that currently works.\nDone when: I repeat the same steps and get the expected result,\nand related screens still work.`,
+    words:"<b>regression</b> — something that worked before is now broken · <b>cause vs symptom</b> — fix why it broke, not just the error"},
+  stuck:{label:"Stuck in a loop", rough:"ai fix one thing break another thing, 2 hours already help",
+    q:["Last working version was when?","What changed since?","What is broken now?","Leave alone (still works)?"],
+    a:["yesterday, before adding payments","added payments, then 6 fix prompts","login works, checkout shows a white screen","login and saved bookings"],
+    build:r=>`Stop. Do not fix anything yet.\nThe last working version was ${r.a[0]}.\nSince then we changed: ${r.a[1]}.\nNow broken: ${r.a[2]}.\n\nExplain in simple words what you think is wrong and why.\nThen propose ONE small change only, what it might break, and how\nI can check it worked.\nLeave alone: ${r.a[3]}.\nWait for my OK before changing anything.`,
+    words:"<b>rollback</b> — go back to the last working version; it is not losing, it is the fastest way forward"}
+};
+let cur = "start";
+const $ = id => document.getElementById(id);
+function renderModes(){
+  $("modes").innerHTML = Object.entries(MODES).map(([k,m]) =>
+    `<button data-k="${k}" class="${k===cur?'on':''}">${m.label}</button>`).join("");
+  document.querySelectorAll("#modes button").forEach(b =>
+    b.onclick = () => { cur = b.dataset.k; fill(); });
+}
+function fill(){
+  const m = MODES[cur];
+  renderModes();
+  $("rough").value = m.rough;
+  m.q.forEach((q,i)=>{ $("l"+(i+1)).textContent = (i+2)+" · "+q; $("a"+(i+1)).value = m.a[i]; });
+  $("out").style.display = $("copy").style.display = $("words").style.display = "none";
+}
+$("make").onclick = () => {
+  const m = MODES[cur];
+  const r = { rough: $("rough").value.trim(),
+              a: [1,2,3,4].map(i => $("a"+i).value.trim() || "—") };
+  $("out").textContent = m.build(r);
+  $("words").innerHTML = "Words you just learned: " + m.words;
+  $("out").style.display = "block";
+  $("copy").style.display = "inline-block";
+  $("words").style.display = "block";
+};
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("out").textContent);
+        $("copy").textContent = "Copied ✓"; }
+  catch { $("copy").textContent = "Select the text above to copy"; }
+  setTimeout(()=> $("copy").textContent = "Copy prompt", 2000);
+};
+fill();
+</script>
+</body>
+</html>
