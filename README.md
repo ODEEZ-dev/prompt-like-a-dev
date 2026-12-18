@@ -2,6 +2,8 @@
 
 **Turn "make it work pls" into a prompt your AI builder actually understands.**
 
+▶ **[Try the live demo — no install](https://odeez-dev.github.io/prompt-like-a-dev/)**
+
 Free and open source. No signup, no API key, no coding words required —
 we teach you the words as you go.
 
