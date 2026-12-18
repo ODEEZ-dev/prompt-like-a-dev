@@ -8,6 +8,14 @@ we teach you the words as you go.
 Built for total beginners and non-native English speakers who vibe code with
 Lovable, Bolt, v0, Replit, Base44, Cursor, Claude Code, or Codex.
 
+| ❌ You type | ✅ Your builder needs |
+|---|---|
+| "save button no work fix pls" | steps + expected + actual + exact error + "fix only the cause" + a check |
+| "make app for my shop pls" | interview first, spec, smallest version 1, out-of-scope list |
+| "add heart dont break other thing" | goal + screen + leave-alone list + "still red after refresh" |
+
+See all four transformations in [EXAMPLES.md](EXAMPLES.md).
+
 ## The problem
 
 AI builders guess whatever you don't say. Vague prompt in, wrong app out —
@@ -66,6 +74,7 @@ word it used. It lives in your agent, so there is no extra app or tab.
 ## Contributing
 
 Examples beat opinions. Add a before/after prompt that worked for you,
-a coding word explained simply, or a translation. See the issues tab.
+a coding word explained simply, or a translation — see
+[CONTRIBUTING.md](CONTRIBUTING.md) and the issue templates.
 
 MIT licensed. Use it, fork it, ship your app.
