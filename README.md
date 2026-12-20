@@ -73,6 +73,27 @@ word it used. It lives in your agent, so there is no extra app or tab.
 - Save a working version before any big change.
 - If the same fix fails twice, stop. Go back to the last working version.
 
+## Coming next? Safe to Share?
+
+Before you send your app link to the world: can strangers read your
+users' data? Are secret keys sitting in public code?
+
+One study found [24,664 of 34,545 Lovable + Supabase apps readable
+with no login at all](https://dev.to/roidayan/is-your-vibe-coded-app-leaking-your-users-data-a-10-minute-check-no-jargon-53jb).
+Most beginners never check, because every checklist is written in
+dev jargon.
+
+We're testing a plain-English **Safe to Share?** check inside Prompt
+Like a Dev: open doors explained in simple words, with the exact
+prompt to close each one. It will never tell you your app is
+"secure" — no checklist can promise that. It finds the obvious open
+doors before strangers do.
+
+**Want a free manual check of your app's public link?**
+[Request a check](https://github.com/ODEEZ-dev/prompt-like-a-dev/issues/new?template=safe-to-share-check.md)
+— public URL only. **Never post passwords, secret keys, or private
+data in an issue.**
+
 ## Contributing
 
 Examples beat opinions. Add a before/after prompt that worked for you,
