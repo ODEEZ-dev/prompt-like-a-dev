@@ -41,6 +41,20 @@
   .copy{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;display:none}
   .words{margin-top:14px;font-size:14px;color:var(--muted);display:none}
   .words b{color:var(--ink)}
+  /* motion: fast feedback only — <300ms, interruptible, never delays the result */
+  .cta,.cta2,header a,.modes button,.make,.copy{transition:transform .15s ease-out,background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}
+  .cta:active,.cta2:active,header a:active,.modes button:active,.make:active,.copy:active{transform:scale(.97)}
+  @media(hover:hover){.make:hover,.cta:hover{transform:translateY(-1px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .out.rise{animation:rise .22s ease-out both}
+  .copy.rise{animation:rise .22s ease-out .06s both}
+  .words.rise{animation:rise .22s ease-out .12s both}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .copy.copied{background:var(--green);border-color:var(--green);color:#fff;animation:pop .22s ease-out}
+  @media(prefers-reduced-motion:reduce){
+    .cta,.cta2,header a,.modes button,.make,.copy{transition:none}
+    .out.rise,.copy.rise,.words.rise,.copy.copied{animation:none}
+  }
   /* before/after grid — flat colour tiles, no imagery */
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -223,12 +237,19 @@ $("make").onclick = () => {
   $("out").style.display = "block";
   $("copy").style.display = "inline-block";
   $("words").style.display = "block";
+  $("copy").textContent = "Copy prompt"; $("copy").classList.remove("copied");
+  ["out","copy","words"].forEach(id => {
+    const el = $(id); el.classList.remove("rise"); void el.offsetWidth; el.classList.add("rise");
+  });
 };
 $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText($("out").textContent);
-        $("copy").textContent = "Copied ✓"; }
+        $("copy").textContent = "Copied ✓";
+        $("copy").classList.remove("rise","copied"); void $("copy").offsetWidth;
+        $("copy").classList.add("copied"); }
   catch { $("copy").textContent = "Select the text above to copy"; }
-  setTimeout(()=> $("copy").textContent = "Copy prompt", 2000);
+  setTimeout(()=> { $("copy").textContent = "Copy prompt";
+                    $("copy").classList.remove("copied"); }, 2000);
 };
 fill();
 </script>
